@@ -1,34 +1,35 @@
-# Simple Calculator in Python
+# calculator.py
 
-def add(a, b):
-    return a + b
+def add(x, y):
+    return x + y
 
-def subtract(a, b):
-    return a - b
+def subtract(x, y):
+    return x - y
 
-def multiply(a, b):
-    return a * b
+def multiply(x, y):
+    return x * y
 
-def divide(a, b):
-    if b == 0:
-        return "Error! Division by zero."
-    return a / b
+def divide(x, y):
+    if y != 0:
+        return x / y
+    else:
+        return "Cannot divide by zero"
 
-print("Simple Calculator")
-print("Operations: add, subtract, multiply, divide")
+# Example usage
+if __name__ == "__main__":
+    print("Simple Calculator")
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    op = input("Enter operation (+, -, *, /): ")
 
-op = input("Enter operation: ").strip().lower()
-x = float(input("Enter first number: "))
-y = float(input("Enter second number: "))
-
-if op == "add":
-    print("Result:", add(x, y))
-elif op == "subtract":
-    print("Result:", subtract(x, y))
-elif op == "multiply":
-    print("Result:", multiply(x, y))
-elif op == "divide":
-    print("Result:", divide(x, y))
-else:
-    print("Invalid operation")
+    if op == '+':
+        print("Result:", add(a, b))
+    elif op == '-':
+        print("Result:", subtract(a, b))
+    elif op == '*':
+        print("Result:", multiply(a, b))
+    elif op == '/':
+        print("Result:", divide(a, b))
+    else:
+        print("Invalid operation")
 
